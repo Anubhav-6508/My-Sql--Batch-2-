@@ -1,0 +1,106 @@
+use  sqlbatch2;
+CREATE TABLE employees3 (
+    emp_id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    email VARCHAR(100),
+    department VARCHAR(50)
+);
+
+INSERT INTO employees3 (first_name, last_name, email, department) VALUES
+('John', 'Doe', 'john.doe@example.com', 'Marketing'),
+('Jane', 'Smith', 'jane.smith@example.com', 'Sales'),
+('Michael', 'Johnson', 'michael.johnson@example.com', 'IT'),
+('Emily', 'Davis', 'emily.davis@example.com', 'HR'),
+('Chris', 'Brown', 'chris.brown@example.com', 'Finance');
+
+
+
+select * from employees3;
+-- String Functions
+    -- 1.concat 
+    -- 2.length
+    -- 3. lower
+    -- 4. upper
+    -- 5. trim
+    -- 6. substring
+    -- 7. locate
+    -- 8. replace
+    -- 9. REVERSE
+    -- 10. ASCII
+    -- 11. left
+    -- 12. right
+select concat(first_name,' ',last_name) as fullname from employees3;
+select length(first_name) as lenFirstName from employees3;
+select upper(first_name) as capital from employees3;
+select lower(first_name) as lower from employees3;
+SELECT TRIM(UPPER('      ok.   ')) AS trimmed_sample;
+select first_name  ,substring(first_name,1,2) as first3char from employees3;
+
+select first_name , locate('j',first_name) as aFinder from employees3;
+
+SELECT first_name, REPLACE(email, 'example.com', 'amazon.com') 
+AS new_email FROM employees3;
+
+select first_name ,REVERSE(first_name) as reverseNAme from employees3;
+
+SELECT first_name, 
+       LEFT(first_name, 2) AS first_two, 
+       RIGHT(first_name, 2) AS last_two 
+FROM employees3;
+
+select first_name,
+    ascii(first_name) as normalAscii,
+    ascii(lower(first_name)) as smallascii
+from employees3;
+
+
+CREATE TABLE products1 (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(100),
+    category VARCHAR(50),
+    price DECIMAL(10,2),
+    stock_quantity INT,
+    last_updated TIMESTAMP
+);
+INSERT INTO products1 VALUES
+(1, 'Laptop Pro', 'Electronics', 1299.99, 50, '2024-01-15 10:00:00'),
+(2, 'Desk Chair', 'Furniture', 199.99, 30, '2024-01-16 11:30:00'),
+(3, 'Coffee Maker', 'Appliances', 79.99, 100, '2024-01-14 09:15:00'),
+(4, 'Gaming Mouse', 'Electronics', 59.99, 200, '2024-01-17 14:20:00'),
+(5, 'Bookshelf', 'Furniture', 149.99, 25, '2024-01-13 16:45:00');
+
+select * from products1;
+
+
+SELECT *,  
+       FIELD(category, 'Furniture', 'Appliances', 'Electronics') AS category_order 
+FROM products order by FIELD(category, 'Electronics', 'Appliances', 'Furniture') asc;
+
+
+SELECT LENGTH('hello') AS length_in_bytes;
+SELECT LENGTH('こんにちは') AS multibyte_length;    
+
+SELECT CHAR_LENGTH('hello') AS char_count;    
+SELECT CHAR_LENGTH('こんにちは') AS multibyte_char_count;
+
+SELECT SOUNDEX('Smith') AS smith_soundex;  -- return s530
+SELECT SOUNDEX('Smyth') AS smith_soundex;  -- return s530
+SELECT SOUNDEX('Robert') AS smith_soundex;  -- return R163
+SELECT SOUNDEX('Rupert') AS smith_soundex;  -- return R163
+
+
+
+select * from employees3 where soundex('jane') = soundex(first_name); 
+
+
+
+
+
+
+
+
+
+
+
+
