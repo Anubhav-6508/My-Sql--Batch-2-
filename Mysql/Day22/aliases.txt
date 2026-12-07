@@ -1,0 +1,96 @@
+-- Aliases 
+use sqlbatch2;
+create table emp(
+emp_id int primary key,
+first_name varchar(50),
+last_name varchar(50),
+salary decimal(10,2),
+hire_date date
+
+);
+
+
+
+insert into emp values
+(1,'john','jj',60000.0,'2020-01-15'),
+(2,'Raj','kumar',65000.0,'2020-01-15'),
+(3,'ravi','gupta',55000.0,'2020-01-15')
+;
+
+
+select concat(first_name ,' ',last_name)
+as fullName from emp;
+
+
+
+
+CREATE TABLE employees2 (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(50),
+    salary DECIMAL(10,2)
+);
+
+INSERT INTO employees2 (name, department, salary) VALUES
+    ('Alice', 'HR', 50000),
+    ('Bob', 'Finance', 60000),
+    ('Charlie', 'IT', 70000),
+    ('Alice', 'HR', 50000),      -- Duplicate record
+    ('David', 'Finance', 55000),
+    ('Eve', 'IT', 70000),        -- Duplicate salary
+    ('Frank', 'HR', 50000);     
+
+
+SELECT * FROM employees2;
+
+-- uniqe data from every row DISTINCT
+
+select distinct(department)
+from employees2;
+
+
+select salary,department 
+from employees2;
+
+
+select distinct(concat(name ,' ',department)) as comND
+from employees2;
+
+select distinct salary from employees2 order by salary
+desc;
+
+
+select distinct salary from employees2 ;
+
+
+SELECT * FROM employees2;
+
+
+INSERT INTO employees2 (name, department, salary) VALUES 
+    ('Grace', NULL, 48000),
+    ('Bobby', NULL, 48000);
+
+-- where salary>50000;
+
+select * from employees2;
+
+select distinct department from employees2;
+
+
+select * from employees2 limit 3 offset 0;
+select * from employees2 limit 3 offset 3;
+select * from employees2 limit 3 offset 6;
+select * from employees2 limit 3 offset 9;
+select * from employees2 limit 3 offset 12;
+
+
+select * ,case
+	 when salary>=70000 then 0
+      when salary=50000 then 1
+     else  1
+ end as count from employees2 order by
+ case
+	 when salary>=70000 then 0
+     when salary=50000 then 1
+     else  2
+ end;
