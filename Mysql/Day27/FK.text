@@ -1,0 +1,86 @@
+use sqlbatch2;
+
+drop table departments;
+drop table employees;
+CREATE TABLE departments (
+    department_id INT NOT NULL,
+    department_name VARCHAR(100) NOT NULL,
+    location VARCHAR(100),
+     PRIMARY KEY (department_id)
+);
+
+CREATE TABLE employees (
+    employee_id INT NOT NULL,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100),
+    hire_date DATE,
+    salary DECIMAL(10,2),
+    department_id INT,
+    PRIMARY KEY (employee_id),
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+);
+
+
+select * from departments;
+insert into employees(employee_id,first_name,last_name,email,hire_date,salary,department_id)
+values(101,'aJ','KUMAR','abc@123.gmail.com','2026-02-03',5230.2,102);
+
+insert into employees(employee_id,first_name,last_name,email,hire_date,salary,department_id)
+values(100,'aJ','KUMAR','abc@123.gmail.com','2026-02-03',5230.2,null);	
+
+select * from employees;
+
+
+CREATE TABLE projects (
+    project_id INT NOT NULL,
+    project_name VARCHAR(100) NOT NULL,
+    start_date DATE,
+    end_date DATE,
+    manager_id INT,
+    PRIMARY KEY (project_id)
+);
+
+ALTER TABLE projects
+ADD FOREIGN KEY (manager_id) REFERENCES employees(employee_id);
+show create table projects;
+
+ALTER TABLE projects DROP FOREIGN KEY projects_ibfk_1;
+
+desc projects;
+
+CREATE TABLE employee_skills (
+    skill_id INT NOT NULL,
+    employee_id INT NOT NULL,
+    skill_name VARCHAR(50) NOT NULL,
+    proficiency_level ENUM('Beginner', 'Intermediate', 'Advanced', 'Expert') NOT NULL,
+    PRIMARY KEY (skill_id),
+    CONSTRAINT fk_employee_skill FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+);
+
+
+
+INSERT INTO employee_skills (skill_id, employee_id, skill_name, proficiency_level)
+VALUES
+    (1, 103, 'Python', 'Expert'),
+    (2, 103, 'SQL', 'Advanced'),
+    (3, 104, 'Java', 'Intermediate'),
+    (4, 107, 'C++', 'Advanced'),
+    (5, 107, 'SQL', 'Expert'),
+    (6, 102, 'Graphic Design', 'Advanced');
+
+
+
+
+select * from departments;
+INSERT INTO departments (department_id, department_name, location)
+VALUES 
+    (1, 'Human Resources', 'Floor 1'),
+    (2, 'Marketing', 'Floor 2'),
+    (3, 'Engineering', 'Floor 3'),
+    (4, 'Finance', 'Floor 1');
+    
+    
+select * from employees;
+
+select * from employee_skills;
